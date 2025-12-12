@@ -1,98 +1,141 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { ScrollView, useColorScheme } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  Avatar,
+  Button,
+  Card,
+  H2,
+  H4,
+  Paragraph,
+  Separator,
+  Text,
+  Theme,
+  XStack,
+  YStack
+} from 'tamagui';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+export default function TabOneScreen() {
+  const colorScheme = useColorScheme();
 
-export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <Theme name={colorScheme === 'dark' ? 'dark' : 'light'}>
+      <YStack flex={1} backgroundColor="$background">
+        <SafeAreaView style={{ flex: 1 }}>
+          <ScrollView contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
+            <YStack paddingHorizontal="$4" paddingTop="$2" space="$4">
+              {/* Header */}
+              <XStack justifyContent="space-between" alignItems="center" marginBottom="$2">
+                <YStack>
+                  <H2 color="$color" fontWeight="800">Hello, User</H2>
+                  <Paragraph theme="alt1" size="$3">Expected sunny weather today</Paragraph>
+                </YStack>
+                <Avatar circular size="$5">
+                  <Avatar.Image accessibilityLabel="User Avatar" src="https://i.pravatar.cc/150?img=12" />
+                  <Avatar.Fallback backgroundColor="$blue10" />
+                </Avatar>
+              </XStack>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+              {/* Featured Card */}
+              <Card
+                elevate
+                size="$4"
+                bordered
+                animation="bouncy"
+                scale={0.9}
+                hoverStyle={{ scale: 0.925 }}
+                pressStyle={{ scale: 0.875 }}
+                backgroundColor="$purple10" // Using a colored background for emphasis
+                padding="$0"
+                overflow="hidden"
+              >
+                <Card.Header padded>
+                  <H2 color="white">Pro Upgrade</H2>
+                  <Paragraph theme="alt2" color="$gray5">Unlock advanced analytics and more.</Paragraph>
+                </Card.Header>
+                <Card.Footer padded>
+                  <Button backgroundColor="$yellow10" color="$purple10" icon={<Ionicons name="flash" size={16} />}>
+                    Details
+                  </Button>
+                </Card.Footer>
+                {/* Decorative circle */}
+                <YStack
+                  position="absolute"
+                  top={-20}
+                  right={-20}
+                  width={100}
+                  height={100}
+                  borderRadius={50}
+                  backgroundColor="$purple8"
+                  opacity={0.5}
+                />
+              </Card>
+
+              {/* Quick Actions Grid */}
+              <H4 marginTop="$4" opacity={0.7}>Quick Actions</H4>
+              <XStack flexWrap="wrap" gap="$3">
+                {[
+                  { title: 'Wallet', icon: 'wallet-outline', color: '$blue10' },
+                  { title: 'Events', icon: 'calendar-outline', color: '$green10' },
+                  { title: 'Stats', icon: 'bar-chart-outline', color: '$orange10' },
+                  { title: 'Settings', icon: 'settings-outline', color: '$red10' },
+                ].map((item, index) => (
+                  <YStack
+                    key={index}
+                    flexBasis="48%"
+                    backgroundColor="$background"
+                    borderRadius="$4"
+                    padding="$4"
+                    alignItems="center"
+                    justifyContent="center"
+                    borderColor="$borderColor"
+                    borderWidth={1}
+                    pressStyle={{ backgroundColor: '$gray5' }}
+                  >
+                    <YStack
+                      width={48}
+                      height={48}
+                      borderRadius={24}
+                      backgroundColor={item.color as any}
+                      alignItems="center"
+                      justifyContent="center"
+                      marginBottom="$2"
+                    >
+                      <Ionicons name={item.icon as any} size={24} color="white" />
+                    </YStack>
+                    <Text fontWeight="600">{item.title}</Text>
+                  </YStack>
+                ))}
+              </XStack>
+
+              {/* Data Section */}
+              <H4 marginTop="$4" opacity={0.7}>Recent Activity</H4>
+              <YStack backgroundColor="$backgroundStrong" borderRadius="$4" padding="$0" overflow="hidden">
+                {[
+                  { title: 'Project Alpha', sub: 'Updated 2h ago', amount: '+20%' },
+                  { title: 'Meeting with Team', sub: 'Yesterday', amount: 'Done' },
+                  { title: 'Subscription', sub: 'Auto-renewed', amount: '-$12' },
+                ].map((item, i, arr) => (
+                  <YStack key={i}>
+                    <XStack padding="$4" alignItems="center" justifyContent="space-between">
+                      <XStack gap="$3" alignItems="center">
+                        <YStack width={8} height={8} borderRadius={4} backgroundColor="$green10" />
+                        <YStack>
+                          <Text fontWeight="600">{item.title}</Text>
+                          <Text fontSize="$2" opacity={0.6}>{item.sub}</Text>
+                        </YStack>
+                      </XStack>
+                      <Text fontWeight="800" opacity={0.8}>{item.amount}</Text>
+                    </XStack>
+                    {i < arr.length - 1 && <Separator marginHorizontal="$4" />}
+                  </YStack>
+                ))}
+              </YStack>
+
+            </YStack>
+          </ScrollView>
+        </SafeAreaView>
+      </YStack>
+    </Theme>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
